@@ -1,0 +1,137 @@
+import type { BrandId, Device } from "./types";
+
+export const devices: Device[] = [
+  {
+    id: "fuxi",
+    brand: "xiaomew",
+    brandName: "Xiaomew",
+    name: "Xiaomew 13 Pro",
+    codename: "fuxi",
+    chipset: "Snapdragon 8 Gen 2",
+    vendor: "Qualcomm",
+    ram: "12 GB LPDDR5X",
+    storage: "256 GB UFS 4.0",
+    display: '6.73" LTPO AMOLED · 120 Hz',
+    battery: "4,820 mAh · 120 W",
+    year: 2022,
+    shipAndroid: "Android 13",
+    oemSkin: "HypedOS 14",
+    region: "Global",
+    difficulty: 4,
+    accent: "#ff7a45",
+    blurb:
+      "Flagship hardware, hostile software. The 168-hour account wait and a daily community quota stand between you and fastboot.",
+    stockBuild: "V14.0.6.0.TMCMIXM",
+  },
+  {
+    id: "tapas",
+    brand: "xiaomew",
+    brandName: "Xiaomew",
+    name: "Xiaomew Note 12",
+    codename: "tapas",
+    chipset: "Snapdragon 685",
+    vendor: "Qualcomm",
+    ram: "8 GB LPDDR4X",
+    storage: "128 GB UFS 2.2",
+    display: '6.67" AMOLED · 120 Hz',
+    battery: "5,000 mAh · 33 W",
+    year: 2023,
+    shipAndroid: "Android 13",
+    oemSkin: "HypedOS 14",
+    region: "TW",
+    difficulty: 3,
+    accent: "#ffa23a",
+    blurb:
+      "Budget champion with the same unlock bureaucracy. A Taiwan SKU, so the wrong regional package is easy to grab.",
+    stockBuild: "V14.0.3.0.TMSTWXM",
+  },
+  {
+    id: "dm1q",
+    brand: "samsing",
+    brandName: "Samsing",
+    name: "Samsing Galax S23",
+    codename: "dm1q",
+    chipset: "Snapdragon 8 Gen 2 for Galax",
+    vendor: "Qualcomm",
+    ram: "8 GB LPDDR5X",
+    storage: "256 GB UFS 4.0",
+    display: '6.1" Dynamic AMOLED 2X · 120 Hz',
+    battery: "3,900 mAh · 25 W",
+    year: 2023,
+    shipAndroid: "Android 13",
+    oemSkin: "OneU 5.1",
+    region: "EEA",
+    difficulty: 3,
+    accent: "#6ea8fe",
+    blurb:
+      "Odon does the work, but a tripped Knox fuse, a wrong CSC or an early unplug will cost you the whole evening.",
+    stockBuild: "S911BXXU3AWF1",
+  },
+  {
+    id: "a54x",
+    brand: "samsing",
+    brandName: "Samsing",
+    name: "Samsing A54 5G",
+    codename: "a54x",
+    chipset: "Exynos 1380",
+    vendor: "Exynos",
+    ram: "8 GB LPDDR4X",
+    storage: "128 GB UFS 2.2",
+    display: '6.4" Super AMOLED · 120 Hz',
+    battery: "5,000 mAh · 25 W",
+    year: 2023,
+    shipAndroid: "Android 13",
+    oemSkin: "OneU 5.1",
+    region: "EEA",
+    difficulty: 2,
+    accent: "#8ab4f8",
+    blurb:
+      "The friendliest Odon device in the lab. Full 4-file tar packages, EEA SKU, and no premium-tier surprises.",
+    stockBuild: "A546BXXU5BWL1",
+  },
+  {
+    id: "panther",
+    brand: "goggle",
+    brandName: "Goggle",
+    name: "Pexel 7",
+    codename: "panther",
+    chipset: "Tensor G2",
+    vendor: "Google Tensor",
+    ram: "8 GB LPDDR5",
+    storage: "128 GB UFS 3.1",
+    display: '6.3" OLED · 90 Hz',
+    battery: "4,355 mAh · 20 W",
+    year: 2022,
+    shipAndroid: "Android 13",
+    oemSkin: "Pexel UI",
+    region: "Global",
+    difficulty: 1,
+    accent: "#35c3a0",
+    blurb:
+      "One command, one confirmation, one reboot. The cleanest unlock path — and the only door to GrapheneOS.",
+    stockBuild: "TQ3A.230805.001",
+  },
+];
+
+export const deviceById = (id: string | null | undefined) =>
+  devices.find((d) => d.id === id) ?? null;
+
+export const brandNames: Record<BrandId, string> = {
+  xiaomew: "Xiaomew",
+  samsing: "Samsing",
+  goggle: "Goggle",
+};
+
+export const unlockLabels: Record<BrandId, string> = {
+  xiaomew: "MiiUnlock · 168 h + quota",
+  samsing: "Download Mode · Vol+ long-press",
+  goggle: "FastBootX · instant",
+};
+
+export const difficultyLabels: Record<number, string> = {
+  1: "Easy",
+  2: "Moderate",
+  3: "Tricky",
+  4: "Hard",
+  5: "Expert",
+};
